@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b12">
+  <meta name="description" content="CINEMA ZERO — مكتبة مشاهدة مجانية للأعمال ذات التراخيص المفتوحة.">
+  <title>CINEMA ZERO</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23090b12'/%3E%3Cpath d='M25 20h50v60H25z' fill='%23e5b94c'/%3E%3Cpath d='M42 35v30l25-15z' fill='%23090b12'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:dark;--bg:#090b12;--panel:#111521;--panel2:#171d2b;--line:#252d3e;--muted:#9ba6b8;--text:#f5f6fa;--gold:#e5b94c;--gold2:#f4d77d;--red:#e35d6a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#263047 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+    button,input{font:inherit}button{cursor:pointer}.wrap{max-width:1240px;margin:auto;padding:0 22px}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;position:sticky;top:0;background:#090b12eF;backdrop-filter:blur(16px);z-index:5}
+    .brand{display:flex;gap:11px;align-items:center;font-weight:900;letter-spacing:1.4px;font-size:20px}.brand-mark{width:36px;height:36px;border-radius:11px;background:var(--gold);color:#10131b;display:grid;place-items:center;font-size:20px}
+    .brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;font-weight:600}.head-actions{display:flex;gap:9px;align-items:center}
+    .pill,.icon-btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:9px 14px;font-size:12px}.pill.gold{background:var(--gold);border-color:var(--gold);color:#141414;font-weight:800}
+    .hero{padding:52px 0 30px;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center}
+    .eyebrow{color:var(--gold);font-weight:800;font-size:12px;letter-spacing:1.8px}.hero h1{font-size:clamp(36px,6vw,66px);line-height:1.05;margin:13px 0 15px;letter-spacing:-1.5px}.hero h1 span{color:var(--gold)}
+    .hero p{color:#b7c0ce;max-width:620px;line-height:1.9;margin:0 0 22px}.search{display:flex;max-width:620px;background:#171d2b;border:1px solid #30394d;border-radius:14px;padding:6px;gap:7px}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:11px 12px}.search button{background:var(--gold);border:0;color:#111;padding:0 20px;border-radius:10px;font-weight:800}
+    .hero-art{min-height:245px;border:1px solid #ffffff14;border-radius:24px;overflow:hidden;position:relative;background:linear-gradient(140deg,#303d58,#171d2c 58%,#111520);display:flex;align-items:end;padding:22px}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #e5b94c50;border-radius:50%;width:250px;height:250px;top:-90px;left:25px}.hero-art:after{width:170px;height:170px;top:-48px;left:65px}
+    .reel{font-size:88px;position:absolute;top:28px;left:50%;transform:translateX(-50%);opacity:.9;filter:drop-shadow(0 12px 25px #0008)}.art-copy{position:relative;z-index:1}.art-copy strong{font-size:23px;display:block}.art-copy span{color:#bdc7d6;font-size:12px}
+    .notice{background:#151b28;border:1px solid #30394b;border-radius:14px;padding:13px 16px;color:#b8c2d0;font-size:12px;line-height:1.8;margin:12px 0 24px}.notice b{color:var(--gold)}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin:26px 0 15px;gap:12px}.section-head h2{font-size:22px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}
+    .categories{display:flex;gap:9px;overflow:auto;padding:3px 0 12px;scrollbar-width:thin}.cat{white-space:nowrap;background:#141a27;color:#c8d0dc;border:1px solid #283247;border-radius:999px;padding:9px 15px;font-size:12px}.cat.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:800}
+    .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;padding-bottom:40px}.card{min-width:0;background:var(--panel);border:1px solid #20283a;border-radius:15px;overflow:hidden;transition:.2s;cursor:pointer}.card:hover{transform:translateY(-4px);border-color:#8a743b}.poster{aspect-ratio:2/2.8;background:linear-gradient(145deg,#303b51,#131824);position:relative;display:grid;place-items:center;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover}.poster .fallback{font-size:43px;opacity:.65}.poster .play{position:absolute;inset:auto 12px 12px auto;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#111;display:grid;place-items:center;font-size:15px;box-shadow:0 4px 18px #0008}.meta{padding:11px}.meta h3{font-size:13px;line-height:1.5;margin:0 0 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.meta p{margin:0;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.license{display:inline-block;margin-top:8px;color:#9ec9aa;font-size:10px}
+    .empty,.loading{grid-column:1/-1;text-align:center;padding:50px 15px;color:var(--muted);background:#111521;border:1px dashed #30394b;border-radius:16px;line-height:1.9}.spinner{display:inline-block;width:20px;height:20px;border:2px solid #ffffff30;border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:middle;margin-left:8px}@keyframes spin{to{transform:rotate(360deg)}}
+    footer{border-top:1px solid #ffffff12;padding:24px 0 35px;color:#8792a4;font-size:11px;line-height:1.9}footer a,.source-link{color:var(--gold2)}
+    .modal{position:fixed;inset:0;background:#000d;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.dialog{width:min(900px,100%);background:#101521;border:1px solid #39445b;border-radius:18px;overflow:hidden;box-shadow:0 25px 100px #000}.dialog-head{display:flex;justify-content:space-between;gap:15px;padding:14px 17px;align-items:center}.dialog-head h3{font-size:16px;margin:0}.close{background:#252d3d;border:0;color:white;border-radius:9px;width:36px;height:36px;font-size:20px}.player{background:#000;aspect-ratio:16/9;display:grid;place-items:center}.player video{width:100%;height:100%;max-height:68vh;background:#000}.dialog-info{padding:14px 17px;color:#adb8c8;font-size:12px;line-height:1.8}.dialog-info a{color:var(--gold2)}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#f0d078;color:#161616;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:700;display:none;z-index:40}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-art{min-height:170px}.reel{font-size:60px}}
+    @media(max-width:620px){.wrap{padding:0 14px}header{height:64px}.brand{font-size:16px}.brand-mark{width:32px;height:32px}.head-actions .pill:not(.gold){display:none}.hero{padding:34px 0 20px}.hero-art{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.meta{padding:9px}.meta h3{font-size:12px}.section-head h2{font-size:19px}.search button{padding:0 14px}.dialog{border-radius:13px}.modal{padding:8px}}
+    @media(min-width:621px) and (max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:100%">
+    <div class="brand"><div class="brand-mark">▶</div><div>CINEMA ZERO<small>OPEN CINEMA • ZERO COST</small></div></div>
+    <div class="head-actions"><button class="pill" id="favoritesBtn">♡ قائمتي</button><button class="pill gold" id="installBtn" hidden>تثبيت التطبيق</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">مشاهدة مفتوحة • بدون اشتراك</div>
+      <h1>قصتك التالية<br><span>تبدأ هنا.</span></h1>
+      <p>اكتشف أفلاماً وأعمال فيديو مجانية منشورة بتراخيص مفتوحة أو ضمن الملكية العامة. ابحث، اختر، وشاهد من المتصفح.</p>
+      <form class="search" id="searchForm"><input id="searchInput" type="search" placeholder="ابحث عن فيلم أو موضوع..." autocomplete="off"><button type="submit">بحث</button></form>
+    </div>
+    <div class="hero-art"><div class="reel">🎞️</div><div class="art-copy"><strong>سينما بلا اشتراك</strong><span>أعمال مفتوحة المصدر • تشغيل مباشر</span></div></div>
+  </section>
+  <div class="notice"><b>شفافية التراخيص:</b> يعرض التطبيق نتائج من Internet Archive تحمل بيانات ترخيص Public Domain أو Creative Commons. راجع صفحة المصدر والترخيص لكل عمل؛ مسؤولية صحة بيانات الرفع تقع على الجهة الرافعـة. لا يتضمن التطبيق محتوى Netflix أو المنصات المدفوعة.</div>
+  <section>
+    <div class="section-head"><div><h2 id="sectionTitle">مختارات مجانية</h2><p id="resultInfo">مصادر مفتوحة — لا يلزم حساب</p></div><button class="pill" id="refreshBtn">↻ تحديث</button></div>
+    <div class="categories" id="categories">
+      <button class="cat active" data-q="">الكل</button><button class="cat" data-q="animation">أنيميشن</button><button class="cat" data-q="cartoon">كرتون</button><button class="cat" data-q="documentary">وثائقي</button><button class="cat" data-q="comedy">كوميديا</button><button class="cat" data-q="science fiction">خيال علمي</button><button class="cat" data-q="short film">أفلام قصيرة</button><button class="cat" data-q="silent film">أفلام كلاسيكية</button><button class="cat" data-q="Arabic">عربي</button><button class="cat" data-q="Turkish">تركي</button><button class="cat" data-q="anime">أنمي</button>
+    </div>
+    <div class="grid" id="grid"><div class="loading"><span class="spinner"></span> جارٍ تحميل المكتبة المفتوحة...</div></div>
+  </section>
+</main>
+<footer><div class="wrap">CINEMA ZERO مشروع مستقل لعرض الأعمال ذات التراخيص المفتوحة. <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive</a> هو مصدر الفهرسة والملفات، وليس شريكاً أو جهة اعتماد للتطبيق. توفر الأعمال وسرعة تشغيلها يعتمدان على المصدر والاتصال بالإنترنت. <br>لا تُرفع الفيديوهات إلى هذا التطبيق ولا تُنسخ إلى استضافته.</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="مشغل الفيديو">
+  <div class="dialog">
+    <div class="dialog-head"><h3 id="modalTitle">مشاهدة الآن</h3><button class="close" id="closeModal" aria-label="إغلاق">×</button></div>
+    <div class="player"><video id="video" controls playsinline preload="metadata"></video></div>
+    <div class="dialog-info" id="modalInfo"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+  const API = 'https://archive.org/advancedsearch.php';
+  const META = 'https://archive.org/metadata/';
+  const DOWNLOAD = 'https://archive.org/download/';
+  const LICENSE_QUERY = '(licenseurl:http*publicdomain* OR licenseurl:http*creativecommons.org/licenses/* OR licenseurl:http*creativecommons.org/publicdomain/*)';
+  const $ = id => document.getElementById(id);
+  let currentQuery = '', favoritesOnly = false, results = [], installPrompt = null;
+  const favorites = new Set(JSON.parse(localStorage.getItem('cz-favorites') || '[]'));
+  const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const toast = msg => { $('toast').textContent=msg; $('toast').style.display='block'; setTimeout(()=>$('toast').style.display='none',2600); };
+  const isAllowedLicense = url => {
+    const s = String(url || '').toLowerCase();
+    return s.includes('creativecommons.org/licenses/') || s.includes('creativecommons.org/publicdomain/') || s.includes('publicdomain');
+  };
+  const licenseLabel = url => {
+    const s=String(url||'').toLowerCase();
+    if(s.includes('publicdomain') || s.includes('creativecommons.org/publicdomain/zero')) return 'الملكية العامة / CC0';
+    if(s.includes('by-nc-nd')) return 'CC BY-NC-ND';
+    if(s.includes('by-nc-sa')) return 'CC BY-NC-SA';
+    if(s.includes('by-nc')) return 'CC BY-NC';
+    if(s.includes('by-sa')) return 'CC BY-SA';
+    if(s.includes('/by/')) return 'CC BY';
+    if(s.includes('by-nd')) return 'CC BY-ND';
+    return 'Creative Commons';
+  };
+  function queryString(q) {
+    const term = q ? ` AND (${q.replace(/[+\-!(){}[\]^"~*?:\\/]/g,' ').trim().split(/\s+/).filter(Boolean).map(w=>`(${w})`).join(' AND ')})` : '';
+    return `mediatype:movies AND ${LICENSE_QUERY}${term}`;
+  }
+  async function load(query='') {
+    currentQuery=query; favoritesOnly=false; $('favoritesBtn').textContent='♡ قائمتي';
+    $('sectionTitle').textContent=query ? `نتائج: ${query}` : 'مختارات مجانية';
+    $('grid').innerHTML='<div class="loading"><span class="spinner"></span> جارٍ البحث في المكتبة...</div>';
+    $('resultInfo').textContent='يجري التحقق من بيانات الترخيص والملفات';
+    try {
+      const params = new URLSearchParams({q:queryString(query),fl:'identifier,title,year,creator,licenseurl,description',rows:'48',page:'1',sort:'downloads desc',output:'json'});
+      const res=await fetch(`${API}?${params}`);
+      if(!res.ok) throw new Error('تعذر الاتصال بالمصدر');
+      const data=await res.json();
+      const docs=data.response?.docs || [];
+      const checked=await Promise.all(docs.map(async d=>{
+        try {
+          const mr=await fetch(META+encodeURIComponent(d.identifier));
+          if(!mr.ok) return null;
+          const m=await mr.json(), md=m.metadata||{};
+          const lic=md.licenseurl || d.licenseurl || '';
+          if(!isAllowedLicense(lic)) return null;
+          const files=(m.files||[]).filter(f=>{
+            const n=(f.name||'').toLowerCase(), fmt=(f.format||'').toLowerCase();
+            return !f.source?.includes('metadata') && !n.endsWith('.torrent') && !n.endsWith('.xml') &&
+              (n.endsWith('.mp4') || n.endsWith('.webm') || n.endsWith('.ogv') || fmt.includes('mpeg4') || fmt.includes('ogv'));
+          }).sort((a,b)=>(Number(a.size)||0)-(Number(b.size)||0));
+          if(!files.length) return null;
+          return {...d, title:md.title||d.title||d.identifier, year:md.year||d.year||'', creator:md.creator||d.creator||'', license:lic, file:files[0].name, description:md.description||d.description||''};
+        } catch(e) { return null; }
+      }));
+      results=checked.filter(Boolean);
+      render();
+      $('resultInfo').textContent=`${results.length} عمل متاح بعد فحص بيانات المصدر`;
+      if(!results.length) $('grid').innerHTML='<div class="empty">لم نعثر على ملفات تشغيل مطابقة لهذا البحث.<br>جرّب كلمة أخرى أو اختر تصنيفاً مختلفاً.</div>';
+    } catch(e) {
+      $('grid').innerHTML=`<div class="empty">تعذر تحميل المكتبة الآن.<br>${escapeHTML(e.message)}<br><button class="pill" onclick="location.reload()" style="margin-top:12px">إعادة المحاولة</button></div>`;
+      $('resultInfo').textContent='تحقق من اتصال الإنترنت ثم أعد المحاولة';
+    }
+  }
+  function render() {
+    const list=favoritesOnly ? results.filter(x=>favorites.has(x.identifier)) : results;
+    $('grid').innerHTML=list.length ? list.map(x=>{
+      const title=escapeHTML(x.title), creator=escapeHTML(Array.isArray(x.creator)?x.creator.join(', '):x.creator);
+      const year=escapeHTML(x.year), id=escapeHTML(x.identifier);
+      return `<article class="card" data-id="${id}" tabindex="0" role="button" aria-label="شاهد ${title}">
+        <div class="poster"><div class="fallback">🎬</div><div class="play">▶</div></div>
+        <div class="meta"><h3>${title}</h3><p>${creator || 'عمل مفتوح'} ${year?'· '+year:''}</p><span class="license">● ${escapeHTML(licenseLabel(x.license))}</span></div>
+      </article>`;
+    }).join('') : '<div class="empty">قائمتك فارغة حالياً. أضف أعمالاً إلى المفضلة من بطاقة العمل.</div>';
+    [...$('grid').querySelectorAll('.card')].forEach(card=>{
+      const item=list.find(x=>x.identifier===card.dataset.id);
+      card.addEventListener('click',()=>play(item));
+      card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play(item)}});
+      const fav=document.createElement('button'); fav.className='icon-btn'; fav.textContent=favorites.has(item.identifier)?'♥':'♡'; fav.title='إضافة إلى قائمتي';
+      fav.style.cssText='position:absolute;top:9px;right:9px;background:#101521d9;border-color:#ffffff33;padding:5px 9px';
+      fav.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(item.identifier);fav.textContent=favorites.has(item.identifier)?'♥':'♡'});
+      card.querySelector('.poster').appendChild(fav);
+    });
+  }
+  function toggleFavorite(id) {
+    favorites.has(id)?favorites.delete(id):favorites.add(id);
+    localStorage.setItem('cz-favorites',JSON.stringify([...favorites]));
+    if(favoritesOnly) render();
+    toast(favorites.has(id)?'أضيف إلى قائمتك':'أزيل من قائمتك');
+  }
+  async function play(item) {
+    if(!item) return;
+    $('modalTitle').textContent=item.title;
+    $('modalInfo').innerHTML=`${escapeHTML(item.creator||'')} ${item.year?'· '+escapeHTML(item.year):''}<br>الترخيص المعلن: <a href="${escapeHTML(item.license)}" target="_blank" rel="noopener">${escapeHTML(licenseLabel(item.license))}</a> · <a href="https://archive.org/details/${encodeURIComponent(item.identifier)}" target="_blank" rel="noopener">صفحة العمل والمصدر</a><br><span style="color:#e8c76b">إذا لم يعمل الملف، افتح صفحة المصدر لمشاهدة خيارات التشغيل الأخرى.</span>`;
+    const v=$('video'); v.pause(); v.removeAttribute('src'); v.load();
+    v.src=DOWNLOAD+encodeURIComponent(item.identifier)+'/'+item.file.split('/').map(encodeURIComponent).join('/');
+    $('modal').classList.add('open');
+    v.load();
+    try { await v.play(); } catch(e) {}
+  }
+  function closeModal(){const v=$('video');v.pause();v.removeAttribute('src');v.load();$('modal').classList.remove('open')}
+  $('closeModal').addEventListener('click',closeModal);
+  $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+  $('searchForm').addEventListener('submit',e=>{e.preventDefault();const q=$('searchInput').value.trim();document.querySelectorAll('.cat').forEach(b=>b.classList.toggle('active',b.dataset.q===''));load(q)});
+  $('categories').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('active',x===b));$('searchInput').value=b.dataset.q;load(b.dataset.q)});
+  $('refreshBtn').addEventListener('click',()=>load(currentQuery));
+  $('favoritesBtn').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;$('favoritesBtn').textContent=favoritesOnly?'كل الأعمال':'♡ قائمتي';$('sectionTitle').textContent=favoritesOnly?'قائمتي':'مختارات مجانية';render()});
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('installBtn').hidden=false});
+  $('installBtn').addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('installBtn').hidden=true});
+  if('serviceWorker' in navigator && location.protocol.startsWith('http')) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  load();
+})();
+</script>
+</body>
+</html>

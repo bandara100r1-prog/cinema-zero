@@ -1,0 +1,13 @@
+{
+  "name": "CINEMA ZERO",
+  "short_name": "CINEMA ZERO",
+  "description": "مكتبة مشاهدة للأعمال ذات التراخيص المفتوحة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b12",
+  "theme_color": "#090b12",
+  "icons": []
+}
